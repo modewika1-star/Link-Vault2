@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { ROUTES } from '../app/routes.js'
 import {
   FiBookmark,
   FiCheck,
@@ -210,10 +211,10 @@ export default function HomePage() {
 
       <aside className={mobileSidebarOpen ? 'sidebar is-open' : 'sidebar'}>
         <div className="sidebar-brand">
-          <a className="brand-link" href="/" onClick={(event) => { event.preventDefault(); selectView('all') }}>
+          <Link className="brand-link" to={ROUTES.APP} onClick={() => selectView('all')}>
             <span className="brand-mark"><FigmaIcon name="brand-mark" fallback={<FiBookmark />} className="figma-icon" /></span>
             <span>LinkVault</span>
-          </a>
+          </Link>
         </div>
 
         <section className="sidebar-account" aria-label={t('Account')}>
@@ -222,10 +223,10 @@ export default function HomePage() {
             <strong>{t('Guest workspace')}</strong>
             <span>{t('Browsing without an account')}</span>
             <div className="account-action-row">
-              <button className="account-action primary-account-action" type="button" onClick={() => navigate('/login')}>
+              <button className="account-action primary-account-action" type="button" onClick={() => navigate(ROUTES.LOGIN)}>
                 <FiLogIn /> {t('Sign in')}
               </button>
-              <button className="account-action" type="button" onClick={() => navigate('/register')}>
+              <button className="account-action" type="button" onClick={() => navigate(ROUTES.REGISTER)}>
                 <FiUserPlus /> {t('Create account')}
               </button>
             </div>
