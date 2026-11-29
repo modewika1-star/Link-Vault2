@@ -19,7 +19,7 @@ export default function AppRouter() {
           <Route path="/verify-otp" element={<OTPVerificationPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
         </Route>
-        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="/" element={<Navigate to="/register" replace />} />
         <Route path="/app" element={<HomePage />} />
         <Route path="/logout" element={<Navigate to="/login" replace />} />
         <Route path="*" element={<NotFoundPage />} />
