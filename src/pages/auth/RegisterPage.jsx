@@ -17,6 +17,10 @@ export default function RegisterPage() {
         <AuthField formik={formik} name="confirmPassword" label="Confirm password" type="password" placeholder="Enter your password again" autoComplete="new-password" icon={FiLock} />
         <AuthButton icon={FiUserPlus}>Create account</AuthButton>
       </form>
+      <Link className="auth-guest-button" to="/app">
+        <FiArrowRight aria-hidden="true" />
+        <span>Continue without creating an account</span>
+      </Link>
     </AuthPageFrame>
   )
 }
