@@ -450,12 +450,6 @@
 .auth-form-card .auth-notice {
   margin-top:var(--lv-unit-14px)
 }
-.auth-reset-note {
-  margin-top:var(--lv-unit-8px);
-  color:var(--lv-color-7f91ac);
-  font-size:var(--lv-unit-10px);
-  text-align:center
-}
 .auth-page a {
   transition:color var(--lv-unit-130ms) ease
 }

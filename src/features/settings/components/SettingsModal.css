@@ -487,24 +487,6 @@
   color:var(--lv-secondary);
   font-size:var(--lv-unit-10px)
 }
-.logout-content {
-  justify-content:center;
-  align-items:flex-start;
-  gap:var(--lv-unit-12px);
-  padding:var(--lv-unit-44px)
-}
-.logout-content h2 {
-  margin:0;
-  color:var(--lv-ink);
-  font-size:var(--lv-unit-24px)
-}
-.logout-content p {
-  max-width:var(--lv-unit-300px);
-  margin:0 0 var(--lv-unit-8px);
-  color:var(--lv-muted);
-  font-size:var(--lv-unit-12px);
-  line-height:1.7
-}
 @media(max-width:640px) {
   .settings-panel {
     max-height:var(--lv-unit-94vh)

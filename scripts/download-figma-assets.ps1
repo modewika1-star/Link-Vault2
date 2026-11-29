@@ -16,17 +16,6 @@ $assets = [ordered]@{
     "new-collection.svg" = "https://www.figma.com/api/mcp/asset/6ac82c0f-0692-48b1-af5c-9f0be84ab856.svg"
     "collection-folder.svg" = "https://www.figma.com/api/mcp/asset/9867cad9-750e-477b-bc69-67828fc2f1b0.svg"
     "search.svg" = "https://www.figma.com/api/mcp/asset/a3dc0976-a9c9-4a6c-ab2d-a8613387a540.svg"
-    "sort.svg" = "https://www.figma.com/api/mcp/asset/c8f41eb5-de71-4edb-b88f-1ff7d765d6b3.svg"
-    "view-grid.svg" = "https://www.figma.com/api/mcp/asset/4f5e778d-d90a-4f64-bd03-6c640242c3e6.svg"
-    "view-list.svg" = "https://www.figma.com/api/mcp/asset/419fbaa2-cf2e-4524-b889-eb3e4b39ddd4.svg"
-    "settings.svg" = "https://www.figma.com/api/mcp/asset/0ef5314b-7649-4314-936b-4514aea4dab8.svg"
-    "bookmark.svg" = "https://www.figma.com/api/mcp/asset/7188532f-09a2-488f-a311-0dafc8718381.svg"
-    "external-link.svg" = "https://www.figma.com/api/mcp/asset/8a982396-c271-47a0-b62b-042b02520c49.svg"
-    "star.svg" = "https://www.figma.com/api/mcp/asset/0cd7d6e5-757e-4af7-b798-ee574cb01889.svg"
-    "copy.svg" = "https://www.figma.com/api/mcp/asset/eeb1b317-5944-4705-8bfc-28fb6e607222.svg"
-    "more.svg" = "https://www.figma.com/api/mcp/asset/c60b1de6-abe9-4b01-9676-147d1373405a.svg"
-    "trash.svg" = "https://www.figma.com/api/mcp/asset/0989df01-50bb-4824-9a29-f13fc216df87.svg"
-    "placeholder.svg" = "https://www.figma.com/api/mcp/asset/61a2759f-2546-41cc-b161-44ed109a4193.svg"
     "huggingface-logo.svg" = "https://www.figma.com/api/mcp/asset/854b6d0f-a0e4-4bca-aed8-9b5120d8999a.svg"
 }
 

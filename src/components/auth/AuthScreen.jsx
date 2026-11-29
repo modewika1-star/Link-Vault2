@@ -284,7 +284,10 @@ export default function AuthPage({ mode = 'login' }) {
                     onKeyDown={(event) => handleCodeKeyDown(index, event)}
                     onPaste={(event) => {
                       const pasted = event.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6)
-                      if (pasted) { event.preventDefault(); setCode([...pasted.split(''), '', '', '', '', '', ''].slice(0, 6)); codeRefs.current[Math.min(pasted.length, 5)]?.focus() }
+                      if (pasted) {
+                        event.preventDefault()
+                        changeCode(0, pasted)
+                      }
                     }}
                     inputMode="numeric"
                     pattern="[0-9]*"

@@ -41,6 +41,3 @@ a {
   outline:var(--lv-unit-3px) solid var(--lv-color-rgb-100-127-233-pct-35pct);
   outline-offset:var(--lv-unit-2px)
 }
-.app-locale-root {
-  min-height:var(--lv-unit-100vh)
-}
