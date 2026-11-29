@@ -34,7 +34,7 @@ export function AuthButton({ children, icon: Icon, type = 'submit' }) {
   return <button className="auth-submit-button" type={type}>{Icon ? <Icon aria-hidden="true" /> : null}<span>{children}</span></button>
 }
 
-export function AuthPageFrame({ eyebrow, title, description, children, footer }) {
+export function AuthPageFrame({ eyebrow, title, description, children, footer, afterFooter }) {
   return (
     <div className="auth-page-frame">
       <header className="auth-page-heading">
@@ -44,6 +44,7 @@ export function AuthPageFrame({ eyebrow, title, description, children, footer })
       </header>
       <section className="auth-form-card">{children}</section>
       {footer ? <div className="auth-page-footer">{footer}</div> : null}
+      {afterFooter ? <div className="auth-page-after-footer">{afterFooter}</div> : null}
     </div>
   )
 }
