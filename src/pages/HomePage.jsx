@@ -29,6 +29,7 @@ import SettingsModal from '../features/settings/components/SettingsModal.jsx'
 import FigmaIcon from '../components/FigmaIcon.jsx'
 import { filterAndSortLinks, getCollectionCount } from '../features/links/utils/linkUtils.js'
 import { formatText } from '../lib/text.js'
+import { endGuestSession, isGuestSession } from '../lib/guestSession.js'
 import './HomePage.css'
 
 const sortOptions = [
@@ -65,6 +66,7 @@ export default function HomePage() {
   const [collectionModalOpen, setCollectionModalOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
+  const [isGuest, setIsGuest] = useState(() => isGuestSession())
   const [toast, setToast] = useState('')
   const toastTimer = useRef(null)
   const searchInput = useRef(null)
@@ -112,6 +114,11 @@ export default function HomePage() {
     setToast(message)
     if (toastTimer.current) window.clearTimeout(toastTimer.current)
     toastTimer.current = window.setTimeout(() => setToast(''), 2800)
+  }
+
+  const leaveGuestMode = () => {
+    endGuestSession()
+    setIsGuest(false)
   }
 
   const selectView = (nextView, collectionId = null) => {
@@ -213,6 +220,12 @@ export default function HomePage() {
           </Link>
         </div>
 
+        {isGuest && (
+          <div className="sidebar-auth-actions" aria-label={t('Account actions')}>
+            <Link className="sidebar-auth-link is-login" to={ROUTES.LOGIN} onClick={leaveGuestMode}>{t('Log in')}</Link>
+            <Link className="sidebar-auth-link is-register" to={ROUTES.REGISTER} onClick={leaveGuestMode}>{t('Sign up')}</Link>
+          </div>
+        )}
 
         <nav className="sidebar-nav" aria-label={t('Main navigation')}>
           <section className="nav-section">

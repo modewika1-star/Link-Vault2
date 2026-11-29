@@ -11,6 +11,7 @@ import { FcGoogle } from 'react-icons/fc'
 import { FaGithub } from 'react-icons/fa'
 import '../../pages/auth/AuthPages.css'
 import { formatText } from '../../lib/text.js'
+import { startGuestSession } from '../../lib/guestSession.js'
 
 const pageConfig = {
   register: {
@@ -217,7 +218,7 @@ export default function AuthPage({ mode = 'login' }) {
               {fieldError('acceptTerms')}
 
               <button className="auth-submit-button" type="submit" disabled={formik.isSubmitting}><FiUserPlus /> {t('Create Account')}</button>
-              <Link className="auth-guest-button" to={ROUTES.APP}>{t('Continue as a guest')}</Link>
+              <Link className="auth-guest-button" to={ROUTES.APP} onClick={() => startGuestSession()}>{t('Continue as a guest')}</Link>
             </form>
           )}
 

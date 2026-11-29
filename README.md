@@ -71,7 +71,7 @@ A shared `AuthScreen` component supplies the visual structure and form state. Th
 
 ## 🗂️ Workspace Entry
 
-The Register page is the default route. A **Continue as a guest** action opens the retained bookmark workspace at `/app` without creating an account. The workspace sidebar follows the Figma navigation structure with Smart Views and Collections directly below the brand row.
+The Register page is the default route. A **Continue as a guest** action opens the retained bookmark workspace at `/app` without creating an account. The choice is remembered for the current browser tab, and **Log in** and **Sign up** shortcuts appear below the brand row while guest mode is active. The workspace sidebar follows the Figma navigation structure with Smart Views and Collections below the account shortcuts.
 
 ## 🔄 Authentication Flow
 
@@ -293,6 +293,7 @@ LinkVault 2 هو امتداد مستقل لمشروع LinkVault الأصلي، �
 - **خمس صفحات Auth:** واجهات متجاوبة وموحّدة لتسجيل الدخول وإنشاء الحساب واستعادة كلمة المرور والتحقق من OTP وإعادة التعيين.
 - **واجهة مركزية مشتركة:** صفحات المصادقة تتبع تكوين Figma ذي النموذج المركزي والبطاقة الداكنة، مع مقاسات متجاوبة.
 - **Formik في الصفحات الخمس:** إدارة initialValues وتغييرات الحقول وonSubmit، بما في ذلك خانات OTP الست.
+- **الدخول كضيف:** بعد اختيار المتابعة كضيف، يظهر زرا تسجيل الدخول وإنشاء الحساب أسفل شعار LinkVault في الشريط الجانبي.
 - **مكونات قابلة لإعادة الاستخدام:** حقول الإدخال والأزرار وعناصر عرض الصفحات.
 - **Design Tokens:** الألوان والمسافات والخطوط والـ Border Radius من ملف مركزي.
 - **تنقل مترابط:** روابط الانتقال بين صفحات تسجيل الدخول والتسجيل واستعادة كلمة المرور.

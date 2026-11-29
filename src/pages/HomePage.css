@@ -25,6 +25,47 @@
   border-bottom:var(--lv-unit-1px) solid var(--lv-line);
   padding:0 var(--lv-unit-16px)
 }
+.sidebar-auth-actions {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--lv-unit-8px);
+  padding:var(--lv-unit-12px) var(--lv-unit-12px) 0
+}
+.sidebar-auth-link {
+  display:inline-flex;
+  min-width:0;
+  min-height:var(--lv-unit-34px);
+  align-items:center;
+  justify-content:center;
+  border:var(--lv-unit-1px) solid var(--lv-line);
+  border-radius:var(--lv-unit-8px);
+  padding:0 var(--lv-unit-7px);
+  background:var(--lv-surface);
+  color:var(--lv-ink);
+  font-size:var(--lv-unit-12px);
+  font-weight:600;
+  text-align:center;
+  white-space:nowrap;
+  transition:background var(--lv-unit-140ms) ease,border-color var(--lv-unit-140ms) ease,color var(--lv-unit-140ms) ease
+}
+.sidebar-auth-link:hover {
+  border-color:var(--lv-color-9ba9c2);
+  background:var(--lv-canvas)
+}
+.sidebar-auth-link.is-register {
+  border-color:var(--lv-ink);
+  background:var(--lv-ink);
+  color:var(--lv-surface)
+}
+.sidebar-auth-link.is-register:hover {
+  border-color:var(--lv-brand-hover);
+  background:var(--lv-brand-hover);
+  color:var(--lv-surface)
+}
+.sidebar-auth-link:focus-visible {
+  outline:var(--lv-unit-2px) solid var(--lv-color-647fe9);
+  outline-offset:var(--lv-unit-2px)
+}
 .brand-link {
   display:inline-flex;
   align-items:center;
