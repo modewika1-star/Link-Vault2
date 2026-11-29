@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useFormik } from 'formik'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { ROUTES } from '../../app/routes.js'
 import {
   FiArrowLeft, FiArrowRight, FiCheckCircle, FiEye, FiEyeOff,
   FiKey, FiLock, FiLogIn, FiMail, FiSend, FiShield,
@@ -216,6 +217,7 @@ export default function AuthPage({ mode = 'login' }) {
               {fieldError('acceptTerms')}
 
               <button className="auth-submit-button" type="submit" disabled={formik.isSubmitting}><FiUserPlus /> {t('Create Account')}</button>
+              <Link className="auth-guest-button" to={ROUTES.APP}>{t('Continue as a guest')}</Link>
             </form>
           )}
 
