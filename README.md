@@ -53,7 +53,7 @@ This stage is intentionally frontend-only. It focuses on interface structure, re
 ### 🔐 Five Authentication Screens
 
 - **Login:** Email, password, remember-me option, and a link to password recovery.
-- **Register:** Full name, email, password, and password confirmation fields.
+- **Register:** Full name, email, password, and password confirmation fields, plus a guest-entry action that opens the workspace without creating an account.
 - **Forget Password:** Email entry with navigation to the OTP screen.
 - **OTP Verification:** Six-digit code interface with digit focus movement, backspace handling, and paste support.
 - **Reset Password:** New password and confirmation fields, with a return path to Login.
@@ -68,7 +68,7 @@ This stage is intentionally frontend-only. It focuses on interface structure, re
 
 ### 🗂️ Original Project Foundation
 
-The existing LinkVault workspace foundation remains part of this repository. The authentication flow is the default entry point, while the retained workspace can still be opened at **/app**.
+The existing LinkVault workspace foundation remains part of this repository. The Register screen is the default entry point. Visitors can also choose **Continue without creating an account** to open the retained workspace at **/app**.
 
 ## 🔄 Authentication Flow
 
@@ -86,7 +86,7 @@ The recovery steps demonstrate navigation only. No email, OTP, or password chang
 
 | Route | Description |
 | --- | --- |
-| **/** | Redirects to Login |
+| **/** | Redirects to Register |
 | **/login** | Login screen |
 | **/register** | Account registration screen |
 | **/forgot-password** | Password recovery screen |
@@ -263,8 +263,9 @@ These commands check the code with Oxlint, run the existing Node.js tests, and g
 
 LinkVault 2 keeps the original Week 1 project foundation alongside the new authentication UI.
 
-- The root route opens the Login screen.
-- The existing workspace is available at **/app**.
+- The root route opens the Register screen.
+- The Register page includes a **Continue without creating an account** link to **/app**.
+- The existing workspace is also directly available at **/app**.
 - Link and collection feature folders, settings modules, shared utilities, assets, and tests remain in the repository.
 - Authentication screens are isolated under **src/pages/auth/** and share the layout in **src/layouts/AuthLayout.jsx**.
 
@@ -278,12 +279,13 @@ LinkVault 2 keeps the original Week 1 project foundation alongside the new authe
 
 LinkVault 2 هو امتداد مستقل لمشروع LinkVault الأصلي، والمرحلة الحالية تركّز على بناء واجهات المصادقة وتجربة التنقل بينها.
 
-يحتوي المشروع على خمس صفحات: تسجيل الدخول، إنشاء حساب، نسيت كلمة المرور، التحقق من رمز OTP، وإعادة تعيين كلمة المرور. جميع الصفحات تستخدم Layout مشتركًا، مع React Router للتنقل وFormik لإدارة حالة النماذج.
+يحتوي المشروع على خمس صفحات: تسجيل الدخول، إنشاء حساب، نسيت كلمة المرور، التحقق من رمز OTP، وإعادة تعيين كلمة المرور. تظهر صفحة إنشاء الحساب أولًا عند فتح الموقع، مع خيار لبدء استخدام مساحة العمل كضيف دون إنشاء حساب. جميع الصفحات تستخدم Layout مشتركًا، مع React Router للتنقل وFormik لإدارة حالة النماذج.
 
 ### ⭐ المميزات الرئيسية
 
 - **خمس صفحات Auth:** واجهات متجاوبة وموحّدة لتسجيل الدخول وإنشاء الحساب واستعادة كلمة المرور والتحقق من OTP وإعادة التعيين.
 - **AuthLayout مشترك:** جميع صفحات المصادقة تستخدم Layout واحدًا مع Outlet.
+- **الدخول كضيف:** زر في نهاية صفحة إنشاء الحساب يفتح مساحة العمل مباشرة دون الحاجة لإنشاء حساب.
 - **Formik في الصفحات الخمس:** إدارة initialValues وتغييرات الحقول وonSubmit، بما في ذلك خانات OTP الست.
 - **مكونات قابلة لإعادة الاستخدام:** حقول الإدخال والأزرار وعناصر عرض الصفحات.
 - **Design Tokens:** الألوان والمسافات والخطوط والـ Border Radius من ملف مركزي.
@@ -293,13 +295,15 @@ LinkVault 2 هو امتداد مستقل لمشروع LinkVault الأصلي، �
 
 | المسار | الوظيفة |
 | --- | --- |
-| **/** | تحويل تلقائي إلى Login |
+| **/** | تحويل تلقائي إلى Register |
 | **/login** | تسجيل الدخول |
 | **/register** | إنشاء حساب |
 | **/forgot-password** | استعادة كلمة المرور |
 | **/verify-otp** | التحقق من رمز OTP |
 | **/reset-password** | تعيين كلمة مرور جديدة |
 | **/app** | مساحة عمل LinkVault الأصلية |
+
+يمكن الوصول إلى مساحة العمل من زر **Continue without creating an account** أسفل نموذج إنشاء الحساب.
 
 ### 📝 إدارة النماذج باستخدام Formik
 
