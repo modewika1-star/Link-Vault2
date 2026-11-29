@@ -179,7 +179,12 @@ The codebase is organized by responsibility, keeping authentication UI separate 
     ├── index.html
     ├── package.json
     ├── vite.config.js
+    ├── vercel.json
     └── README.md
+
+## 🌐 Direct Route Access
+
+The project uses React Router for client-side navigation. The included **vercel.json** rewrite serves the SPA entry point for direct visits and page refreshes on nested routes such as **/register**, **/forgot-password**, **/verify-otp**, **/reset-password**, and **/app**.
 
 ## 🎨 Design System
 
