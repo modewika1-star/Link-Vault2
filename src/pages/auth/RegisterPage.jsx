@@ -9,7 +9,8 @@ export default function RegisterPage() {
     onSubmit: values => console.log('[LinkVault Auth UI] Register form:', values),
   })
   return (
-    <AuthPageFrame eyebrow="START YOUR LINK LIBRARY" title="Create your account" description="Set up your personal space and keep the useful things you find close at hand." footer={<>Already have an account? <Link to="/login">Sign in <FiArrowRight /></Link></>}>
+    <AuthPageFrame eyebrow="START YOUR LINK LIBRARY" title="Create your account" description="Set up your personal space and keep the useful things you find close at hand." footer={<>Already have an account? <Link to="/login">Sign in <FiArrowRight /></Link></>}
+      afterFooter={<Link className="auth-guest-button" to="/app"><FiArrowRight aria-hidden="true" /><span>Continue as a guest</span></Link>}>
       <form className="auth-form" onSubmit={formik.handleSubmit}>
         <AuthField formik={formik} name="fullName" label="Full name" placeholder="Your name" autoComplete="name" icon={FiUser} />
         <AuthField formik={formik} name="email" label="Email address" type="email" placeholder="you@example.com" autoComplete="email" inputMode="email" icon={FiMail} />
@@ -17,10 +18,6 @@ export default function RegisterPage() {
         <AuthField formik={formik} name="confirmPassword" label="Confirm password" type="password" placeholder="Enter your password again" autoComplete="new-password" icon={FiLock} />
         <AuthButton icon={FiUserPlus}>Create account</AuthButton>
       </form>
-      <Link className="auth-guest-button" to="/app">
-        <FiArrowRight aria-hidden="true" />
-        <span>Continue without creating an account</span>
-      </Link>
     </AuthPageFrame>
   )
 }
