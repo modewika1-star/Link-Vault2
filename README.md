@@ -44,7 +44,7 @@
 
 LinkVault 2 is a separate continuation of the original LinkVault project, focused on building the authentication interface for the next development stage.
 
-The project includes five responsive authentication screens inside one reusable **AuthLayout**. React Router manages navigation between the screens, while Formik handles each form's state and submission.
+The project includes five centered authentication screens based on the referenced Figma design. A shared **AuthScreen** component keeps their layout and form treatment consistent, while React Router provides a separate route for each screen.
 
 This stage is intentionally frontend-only. It focuses on interface structure, reusable components, responsive layouts, routing, and form state setup. Authentication services, API integration, and validation schemas are left for a future stage.
 
@@ -207,7 +207,7 @@ This stage is limited to **UI, layout, routing, and form state setup**.
 
 | Included | Not included yet |
 | --- | --- |
-| Responsive authentication screens | Real authentication |
+| Responsive Figma-centered authentication screens | Real authentication |
 | Five independent auth routes and a shared centered AuthScreen | Backend or API integration |
 | Reusable centered authentication screen | Account creation or login requests |
 | Formik state across all five forms | Yup validation schemas for Auth |
@@ -272,10 +272,9 @@ LinkVault 2 keeps the original Week 1 project foundation alongside the new authe
 
 - The root route opens the Register screen.
 - Route paths are centralized in **src/app/routes.js** to keep navigation destinations consistent.
-- The Register page includes a **Continue as a guest** link to **/app**.
 - The existing workspace is also directly available at **/app**.
 - Link and collection feature folders, settings modules, shared utilities, assets, and tests remain in the repository.
-- Authentication screens are isolated under **src/pages/auth/** and share the layout in **src/layouts/AuthLayout.jsx**.
+- Five route modules under **src/pages/auth/** reuse the centered composition in **src/components/auth/AuthScreen.jsx**.
 
 ---
 
@@ -287,13 +286,12 @@ LinkVault 2 keeps the original Week 1 project foundation alongside the new authe
 
 LinkVault 2 هو امتداد مستقل لمشروع LinkVault الأصلي، والمرحلة الحالية تركّز على بناء واجهات المصادقة وتجربة التنقل بينها.
 
-يحتوي المشروع على خمس صفحات: تسجيل الدخول، إنشاء حساب، نسيت كلمة المرور، التحقق من رمز OTP، وإعادة تعيين كلمة المرور. تظهر صفحة إنشاء الحساب أولًا عند فتح الموقع، مع خيار لبدء استخدام مساحة العمل كضيف دون إنشاء حساب. جميع الصفحات تستخدم Layout مشتركًا، مع React Router للتنقل وFormik لإدارة حالة النماذج.
+يحتوي المشروع على خمس صفحات Auth مطابقة لتكوين Figma المركزي: تسجيل الدخول، إنشاء حساب، نسيت كلمة المرور، التحقق من رمز OTP، وإعادة تعيين كلمة المرور. تظهر صفحة إنشاء الحساب أولًا، بينما تظل مساحة العمل متاحة مباشرة عبر المسار /app. تستخدم الصفحات مكوّن AuthScreen مشتركًا وFormik لإدارة حالة النماذج.
 
 ### ⭐ المميزات الرئيسية
 
 - **خمس صفحات Auth:** واجهات متجاوبة وموحّدة لتسجيل الدخول وإنشاء الحساب واستعادة كلمة المرور والتحقق من OTP وإعادة التعيين.
-- **AuthLayout مشترك:** جميع صفحات المصادقة تستخدم Layout واحدًا مع Outlet.
-- **الدخول كضيف:** زر في نهاية صفحة إنشاء الحساب يفتح مساحة العمل مباشرة دون الحاجة لإنشاء حساب.
+- **واجهة مركزية مشتركة:** صفحات المصادقة تتبع تكوين Figma ذي النموذج المركزي والبطاقة الداكنة، مع مقاسات متجاوبة.
 - **Formik في الصفحات الخمس:** إدارة initialValues وتغييرات الحقول وonSubmit، بما في ذلك خانات OTP الست.
 - **مكونات قابلة لإعادة الاستخدام:** حقول الإدخال والأزرار وعناصر عرض الصفحات.
 - **Design Tokens:** الألوان والمسافات والخطوط والـ Border Radius من ملف مركزي.
@@ -311,11 +309,11 @@ LinkVault 2 هو امتداد مستقل لمشروع LinkVault الأصلي، �
 | **/reset-password** | تعيين كلمة مرور جديدة |
 | **/app** | مساحة عمل LinkVault الأصلية |
 
-يمكن الوصول إلى مساحة العمل من زر **Continue without creating an account** أسفل نموذج إنشاء الحساب.
+يمكن فتح مساحة العمل مباشرة من المسار **/app**.
 
 ### 📝 إدارة النماذج باستخدام Formik
 
-تم دمج Formik في النماذج الخمسة. حاليًا يتم تسجيل البيانات في Console عند الإرسال، مع التنقل بين شاشات استعادة كلمة المرور كمعاينة للواجهة فقط.
+تم دمج Formik في النماذج الخمسة. تسجيل الدخول والتسجيل يعرضان رسالة معاينة فقط، بينما ينتقل تدفق الاستعادة بين البريد وOTP وإعادة التعيين مع الاحتفاظ بعنوان البريد.
 
 **لا توجد API calls أو عمليات مصادقة حقيقية أو Yup validation schemas لصفحات Auth في هذه المرحلة.**
 
