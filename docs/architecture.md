@@ -1,31 +1,39 @@
 # Project architecture
 
-## Application entry
+## Application entry and routing
 
 - `src/main.jsx` mounts the React application.
-- `src/app/router.jsx` defines the workspace and account routes.
-- `src/pages/` contains page-level components.
+- `src/app/routes.js` is the single source of truth for route paths.
+- `src/app/router.jsx` maps the five authentication pages, workspace, logout redirect, and not-found page.
+- The root route redirects to Register. The retained workspace is available at `/app`.
 
-## Features
+## Authentication UI
+
+- `src/components/auth/AuthScreen.jsx` is the shared centered authentication screen.
+- `src/pages/auth/` contains independent route modules for Login, Register, Forgot Password, OTP Verification, and Reset Password.
+- `src/pages/auth/AuthPages.css` implements the centered 448px desktop composition, 382px form content, field/button sizing, social buttons, OTP layout, and responsive behavior.
+- Formik manages form values and OTP digits. The UI is a preview only: there is no authentication provider, email delivery, or real password reset. No Yup schema is applied to the authentication forms.
+
+## Workspace features
 
 Feature code stays together under `src/features/`:
 
-- `auth/` stores the demo profile and account validation schemas.
 - `links/` owns bookmark and collection dialogs, cards, state, and validation.
-- `settings/` owns the theme and layout preferences.
+- `settings/` owns theme and layout preferences.
 
-## Shared code
+The workspace sidebar follows the Figma hierarchy: brand row, Smart Views, Collections, then settings. The UI retains search, sorting, grid/list display, theme switching, bookmark actions, collection management, and modal workflows.
 
-- `src/components/` contains UI pieces shared across pages.
-- `src/lib/` contains the Axios client and small text-formatting helper.
-- `src/styles/design-tokens.css` is the source of truth for the visual system.
+## Shared code and state
 
-## State and data
+- `src/components/` contains shared interface components.
+- `src/lib/` contains the Axios client and text-formatting helper.
+- `src/styles/design-tokens.css` is the source of truth for colors, sizing, spacing, typography, radii, and shadows.
+- Zustand persists bookmark, collection, and appearance state to the current browser's localStorage.
 
-Zustand stores bookmarks, collections, the demo session, and appearance preferences. Persisted state uses localStorage, so data stays in the current browser. Account screens are a UI preview and are not connected to an authentication provider.
+The bookmark preview action calls Microlink through Axios to read public page metadata. No bookmark API or server-side database is connected.
 
-The bookmark preview action calls Microlink through Axios to read public page metadata. No bookmark API or server-side database is currently connected.
+## Styling and deployment
 
-## Styling
+Tailwind CSS v4 is loaded through the Vite plugin. Workspace and authentication styles use component CSS backed by the shared design tokens.
 
-Tailwind CSS v4 is loaded through the Vite plugin. The existing Figma-matched layouts use component CSS, with colors, sizing, spacing, typography, radii, and shadows shared through the central design-token file. New styles should use those tokens rather than adding one-off values.
+`vercel.json` rewrites nested client-side routes to the SPA entry point so each route can be opened or refreshed directly on Vercel.
