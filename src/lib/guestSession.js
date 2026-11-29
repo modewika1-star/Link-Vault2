@@ -1,37 +1,17 @@
-const GUEST_SESSION_KEY = 'link-vault:guest-session'
+// Guest mode is intentionally kept in memory only.
+// A full page refresh creates a fresh app runtime and ends the guest session.
+let guestSessionActive = false
 
-function getSessionStorage() {
-  try {
-    return typeof window === 'undefined' ? null : window.sessionStorage
-  } catch {
-    return null
-  }
+export function isGuestSession() {
+  return guestSessionActive
 }
 
-export function isGuestSession(storage = getSessionStorage()) {
-  try {
-    return storage?.getItem(GUEST_SESSION_KEY) === 'true'
-  } catch {
-    return false
-  }
+export function startGuestSession() {
+  guestSessionActive = true
+  return true
 }
 
-export function startGuestSession(storage = getSessionStorage()) {
-  if (!storage) return false
-  try {
-    storage.setItem(GUEST_SESSION_KEY, 'true')
-    return true
-  } catch {
-    return false
-  }
-}
-
-export function endGuestSession(storage = getSessionStorage()) {
-  if (!storage) return false
-  try {
-    storage.removeItem(GUEST_SESSION_KEY)
-    return true
-  } catch {
-    return false
-  }
+export function endGuestSession() {
+  guestSessionActive = false
+  return true
 }
