@@ -93,7 +93,7 @@ The recovery steps demonstrate navigation only. No email, OTP, or password chang
 | **/verify-otp** | Six-digit OTP interface |
 | **/reset-password** | New password screen |
 | **/app** | Retained LinkVault workspace |
-| **/logout** | Returns to the Register landing screen |
+| **/logout** | Returns to Login |
 | **Unknown routes** | Not Found page |
 
 ## 📝 Formik Integration
