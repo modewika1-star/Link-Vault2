@@ -12,7 +12,7 @@ import NotFoundPage from '../pages/NotFoundPage.jsx'
 function GuestWorkspaceRoute() {
   return isGuestSession()
     ? <HomePage />
-    : <Navigate to={ROUTES.LOGIN} replace />
+    : <Navigate to={LANDING_ROUTE} replace />
 }
 
 export default function AppRouter() {
@@ -26,7 +26,7 @@ export default function AppRouter() {
         <Route path={ROUTES.RESET_PASSWORD} element={<ResetPasswordPage />} />
         <Route path={ROUTES.HOME} element={<Navigate to={LANDING_ROUTE} replace />} />
         <Route path={ROUTES.APP} element={<GuestWorkspaceRoute />} />
-        <Route path={ROUTES.LOGOUT} element={<Navigate to={ROUTES.LOGIN} replace />} />
+        <Route path={ROUTES.LOGOUT} element={<Navigate to={LANDING_ROUTE} replace />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>

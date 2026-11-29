@@ -14,9 +14,9 @@ test('all authentication routes are unique and explicitly defined', () => {
   ])
 })
 
-test('the root landing destination is the login page', () => {
+test('the root landing destination is the registration page', () => {
   assert.equal(ROUTES.HOME, '/')
-  assert.equal(LANDING_ROUTE, ROUTES.LOGIN)
+  assert.equal(LANDING_ROUTE, ROUTES.REGISTER)
 })
 
 test('workspace and logout destinations are defined', () => {
