@@ -50,25 +50,28 @@ This stage is intentionally frontend-only. It focuses on interface structure, re
 
 ## ✨ Authentication Features
 
-### 🔐 Five Authentication Screens
+### 🔐 Five Figma Authentication Screens
 
-- **Login:** Email, password, remember-me option, and a link to password recovery.
-- **Register:** Full name, email, password, and password confirmation fields, plus a guest-entry action that opens the workspace without creating an account.
-- **Forget Password:** Email entry with navigation to the OTP screen.
-- **OTP Verification:** Six-digit code interface with digit focus movement, backspace handling, and paste support.
-- **Reset Password:** New password and confirmation fields, with a return path to Login.
+The authentication experience follows the centered, single-column screens in the Link Vault Figma file. Each page uses the same 448px desktop composition, dark form card, field treatment, and responsive width.
 
-### 🧩 Shared Interface Components
+- **Register:** Full name, email, password, confirmation, terms acceptance, and Google/GitHub preview buttons.
+- **Login:** Email, password, remember-me, password recovery, and social sign-in preview buttons.
+- **Forget Password:** Registered email input with navigation to the OTP screen.
+- **OTP Verification:** Six individual code inputs with auto-focus, backspace, paste support, and a resend countdown.
+- **Reset Password:** Verified-email summary, new password, confirmation, and return to Login.
 
-- A dedicated **AuthLayout** wraps all authentication routes through React Router's nested routing and Outlet.
-- Shared form fields, password visibility controls, buttons, and page frames reduce repeated markup.
-- Consistent visual hierarchy across all five screens.
-- Responsive layout for desktop, tablet, and mobile screens.
-- Navigation links connect the authentication screens into one guided UI flow.
+A shared `AuthScreen` component supplies the visual structure and form state. The five page modules remain separate route entry points. No authentication provider, email delivery, or real password reset is connected.
 
-### 🗂️ Original Project Foundation
+## 🧩 Shared Interface Components
 
-The existing LinkVault workspace foundation remains part of this repository. The Register screen is the default entry point. Visitors can also choose **Continue as a guest** to open the retained workspace at **/app**.
+- `src/components/auth/AuthScreen.jsx` renders the shared centered Figma composition.
+- `src/pages/auth/AuthPages.css` defines the card, form, social, OTP, and responsive styles.
+- Formik manages form values and the OTP input state.
+- All screen links use React Router navigation.
+
+## 🗂️ Workspace Entry
+
+The Register page is the default route. The retained bookmark workspace remains available at `/app`; its sidebar follows the Figma navigation structure with Smart Views and Collections directly below the brand row.
 
 ## 🔄 Authentication Flow
 
@@ -108,7 +111,7 @@ Formik is integrated into **all five authentication forms**, including the OTP f
 | **OTP Verification** | Six OTP digits stored as an array |
 | **Reset Password** | New password, confirm password |
 
-The forms use **initialValues**, Formik change handlers, and **onSubmit**. Submission currently logs the entered values to the browser console. The OTP page also uses Formik state to update individual digits and handle pasted codes.
+The forms use **initialValues**, Formik change handlers, and **onSubmit**. Login and Register show UI-preview notices; recovery navigation carries the email through OTP and reset. The OTP screen accepts the demo code **123456** and supports pasting the complete code.
 
 > **Validation note:** No Yup validation schema is used by the authentication forms in this stage. Form validation rules are intentionally postponed.
 
@@ -141,7 +144,7 @@ The codebase is organized by responsibility, keeping authentication UI separate 
     │   │   └── routes.js
     │   ├── components/
     │   │   └── auth/
-    │   │       └── AuthComponents.jsx
+    │   │       └── AuthScreen.jsx
     │   ├── features/
     │   │   ├── links/
     │   │   │   ├── components/
@@ -153,8 +156,6 @@ The codebase is organized by responsibility, keeping authentication UI separate 
     │   │   └── settings/
     │   │       ├── components/
     │   │       └── store/
-    │   ├── layouts/
-    │   │   └── AuthLayout.jsx
     │   ├── lib/
     │   │   ├── axios.js
     │   │   └── text.js
@@ -190,7 +191,7 @@ The project uses React Router for client-side navigation. The included **vercel.
 
 The shared design system is defined in **src/styles/design-tokens.css**.
 
-Authentication styles consume the centralized tokens for:
+Authentication styles follow the centered Figma screens and consume the centralized tokens for:
 
 - Colors and semantic interface values.
 - Spacing and sizing.
@@ -207,10 +208,10 @@ This stage is limited to **UI, layout, routing, and form state setup**.
 | Included | Not included yet |
 | --- | --- |
 | Responsive authentication screens | Real authentication |
-| Nested routes and shared AuthLayout | Backend or API integration |
-| Reusable form components | Account creation or login requests |
+| Five independent auth routes and a shared centered AuthScreen | Backend or API integration |
+| Reusable centered authentication screen | Account creation or login requests |
 | Formik state across all five forms | Yup validation schemas for Auth |
-| Console logging on form submission | Real email or OTP delivery |
+| UI-only submission notices and demo OTP flow | Real email or OTP delivery |
 | UI-only password recovery navigation | Actual password reset |
 
 The existing Yup package remains in the project for the inherited LinkVault workspace validation functionality. It is not connected to the new authentication forms.
