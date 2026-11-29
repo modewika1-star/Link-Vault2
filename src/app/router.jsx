@@ -22,7 +22,7 @@ export default function AppRouter() {
         </Route>
         <Route path={ROUTES.HOME} element={<Navigate to={LANDING_ROUTE} replace />} />
         <Route path={ROUTES.APP} element={<HomePage />} />
-        <Route path={ROUTES.LOGOUT} element={<Navigate to={LANDING_ROUTE} replace />} />
+        <Route path={ROUTES.LOGOUT} element={<Navigate to={ROUTES.LOGIN} replace />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
