@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { ROUTES } from '../app/routes.js'
 import {
   FiBookmark,
@@ -10,7 +10,6 @@ import {
   FiGrid,
   FiHeart,
   FiList,
-  FiLogIn,
   FiMenu,
   FiMoon,
   FiPlus,
@@ -19,8 +18,6 @@ import {
   FiSliders,
   FiStar,
   FiSun,
-  FiUser,
-  FiUserPlus,
   FiX,
 } from 'react-icons/fi'
 import LinkCard from '../features/links/components/LinkCard.jsx'
@@ -42,7 +39,6 @@ const sortOptions = [
 ]
 
 export default function HomePage() {
-  const navigate = useNavigate()
   const t = formatText
   const theme = usePreferencesStore((state) => state.theme)
   const toggleTheme = usePreferencesStore((state) => state.toggleTheme)
@@ -217,21 +213,6 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <section className="sidebar-account" aria-label={t('Account')}>
-          <div className="sidebar-account-avatar"><FiUser /></div>
-          <div className="sidebar-account-copy">
-            <strong>{t('Guest workspace')}</strong>
-            <span>{t('Browsing without an account')}</span>
-            <div className="account-action-row">
-              <button className="account-action primary-account-action" type="button" onClick={() => navigate(ROUTES.LOGIN)}>
-                <FiLogIn /> {t('Sign in')}
-              </button>
-              <button className="account-action" type="button" onClick={() => navigate(ROUTES.REGISTER)}>
-                <FiUserPlus /> {t('Create account')}
-              </button>
-            </div>
-          </div>
-        </section>
 
         <nav className="sidebar-nav" aria-label={t('Main navigation')}>
           <section className="nav-section">
