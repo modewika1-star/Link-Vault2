@@ -1,119 +1,118 @@
 <div align="center">
-  <h1>🔐 LinkVault 2 | Authentication UI</h1>
-  <p><strong>A modern, responsive authentication experience built with React, React Router, and Formik.</strong></p>
-  <p>Five connected auth screens, a reusable layout, and form state management on top of the original LinkVault foundation.</p>
-  <p dir="rtl"><strong>واجهات تسجيل دخول وإنشاء حساب واستعادة كلمة المرور، بتصميم متجاوب وتنقل مترابط وإدارة للنماذج باستخدام Formik.</strong></p>
+  <h1>🔐 LinkVault 2</h1>
+  <p><strong>A modern bookmark manager with a connected authentication UI.</strong></p>
+  <p>Save useful links, organize them into collections, search your library, and switch between a clean grid or list workspace.</p>
+  <p dir="rtl"><strong>مدير روابط بإدارة مرنة للمفضلة والمجموعات، مع واجهات تسجيل وإنشاء حساب واستعادة كلمة المرور.</strong></p>
   <p>
-    <a href="https://github.com/modewika1-star/Link-Vault2"><img src="https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub repository" /></a>
-    <img src="https://img.shields.io/badge/Scope-UI_Only-2563EB?style=for-the-badge" alt="UI only" />
+    <a href="https://link-vault2.vercel.app"><img src="https://img.shields.io/badge/Live_Demo-Open_App-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Open live demo" /></a>
+    <a href="https://github.com/modewika1-star/Link-Vault2"><img src="https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub source code" /></a>
+    <a href="https://www.figma.com/design/Nl0OCSdZe9dYCwyhg5bVUP/Link-Vault--Copy-?m=auto&fuid=1609184293324381365"><img src="https://img.shields.io/badge/Design-Figma-9747FF?style=for-the-badge&logo=figma&logoColor=white" alt="Figma design" /></a>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=20232A" alt="React 19" />
-    <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
-    <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
-    <img src="https://img.shields.io/badge/React_Router-7-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white" alt="React Router 7" />
-    <img src="https://img.shields.io/badge/Formik-2-2563EB?style=for-the-badge" alt="Formik 2" />
-  </p>
-  <p>
-    <img src="https://img.shields.io/badge/Code_Style-Oxlint-6B4FBB?style=flat-square" alt="Oxlint" />
-    <img src="https://img.shields.io/badge/Forms-Formik-F7B93E?style=flat-square" alt="Formik forms" />
-    <img src="https://img.shields.io/badge/Authentication-Mock_UI-64748B?style=flat-square" alt="Mock authentication UI" />
+    <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=20232A" alt="React 19" />
+    <img src="https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 8" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
+    <img src="https://img.shields.io/badge/React_Router-7-CA4245?style=flat-square&logo=reactrouter&logoColor=white" alt="React Router 7" />
+    <img src="https://img.shields.io/badge/Zustand-5-443E38?style=flat-square" alt="Zustand 5" />
+    <img src="https://img.shields.io/badge/Oxlint-Enabled-6B4FBB?style=flat-square" alt="Oxlint" />
   </p>
 </div>
 
 ---
 
-## 📑 Table of Contents
+## 📌 Table of Contents
 
 - [Overview](#-overview)
-- [Authentication Features](#-authentication-features)
-- [Authentication Flow](#-authentication-flow)
-- [Application Routes](#-application-routes)
-- [Formik Integration](#-formik-integration)
+- [Features](#-features)
+- [Authentication Experience](#-authentication-experience)
+- [Routes](#-routes)
 - [Tech Stack](#-tech-stack)
 - [Project Structure](#-project-structure)
-- [Design System](#-design-system)
-- [Scope & Limitations](#-scope--limitations)
+- [Data Storage and Integrations](#-data-storage-and-integrations)
 - [Getting Started](#-getting-started)
 - [Available Scripts](#-available-scripts)
-- [Quality Checks](#-quality-checks)
-- [Existing LinkVault Workspace](#-existing-linkvault-workspace)
+- [Project Scope](#-project-scope)
 - [نظرة عامة بالعربية](#-نظرة-عامة-بالعربية)
 
 ## 🚀 Overview
 
-LinkVault 2 is a separate continuation of the original LinkVault project, focused on building the authentication interface for the next development stage.
+**LinkVault 2** is a browser-based bookmark workspace built with React. It brings together everyday link organization tools and a five-screen authentication interface in one responsive application.
 
-The project includes five centered authentication screens based on the referenced Figma design. A shared **AuthScreen** component keeps their layout and form treatment consistent, while React Router provides a separate route for each screen.
+The workspace is designed around quick capture and easy retrieval: add a bookmark, enrich it with page details, organize it into a collection, mark it as a favorite, and find it later with search and sorting.
 
-This stage is intentionally frontend-only. It focuses on interface structure, reusable components, responsive layouts, routing, and form state setup. Authentication services, API integration, and validation schemas are left for a future stage.
+The authentication screens share a reusable layout and demonstrate the intended user journey. Authentication itself is currently a frontend preview, not a connected account system.
 
-## ✨ Authentication Features
+## ✨ Features
 
-### 🔐 Five Figma Authentication Screens
+### 🔗 Bookmark Management
 
-The authentication experience follows the centered, single-column screens in the Link Vault Figma file. Each page uses the same 448px desktop composition, dark form card, field treatment, and responsive width.
+- **Create and edit bookmarks** with a title, URL, description, optional notes, cover image, and collection.
+- **Fetch page previews** from a URL using Microlink to fill in available title, description, and image details.
+- **Validate links and cover images** before saving.
+- **Search your library** across bookmark titles, URLs, descriptions, and notes.
+- **Sort bookmarks** by newest, oldest, title A–Z, or title Z–A.
+- **Switch layouts** between responsive grid and compact list views.
+- **Open all filtered bookmarks** in separate browser tabs.
+- **Edit, delete, and favorite** individual bookmarks.
 
-- **Register:** Full name, email, password, confirmation, terms acceptance, Google/GitHub preview buttons, and a **Continue as a guest** link to the workspace.
-- **Login:** Email, password, remember-me, password recovery, and social sign-in preview buttons.
-- **Forget Password:** Registered email input with navigation to the OTP screen.
-- **OTP Verification:** Six individual code inputs with auto-focus, backspace, paste support, and a resend countdown.
-- **Reset Password:** Verified-email summary, new password, confirmation, and return to Login.
+### 🗂️ Collections
 
-A shared `AuthScreen` component supplies the visual structure and form state. The five page modules remain separate route entry points. No authentication provider, email delivery, or real password reset is connected.
+- Create collections with a selectable color.
+- Rename collections and remove one or multiple collections.
+- Assign bookmarks to a collection or move them between collections.
+- Manage the links inside a collection from Settings.
+- Removing a collection keeps its bookmarks and returns them to the uncategorized view.
 
-## 🧩 Shared Interface Components
+### ⚙️ Workspace Settings
 
-- `src/components/auth/AuthScreen.jsx` renders the shared centered Figma composition.
-- `src/pages/auth/AuthPages.css` defines the card, form, social, OTP, and responsive styles.
-- Formik manages form values and the OTP input state.
-- All screen links use React Router navigation.
+- Switch between light and dark themes.
+- Choose the default grid or list layout.
+- Search, select, edit, and bulk-delete bookmarks.
+- Rename, organize, and bulk-delete collections.
 
-## 🗂️ Workspace Entry
+### 📱 Responsive Interface
 
-The Register page is the default route. A **Continue as a guest** action opens the retained bookmark workspace at `/app` without creating an account. The choice is remembered for the current browser tab, and **Log in** and **Sign up** shortcuts appear below the brand row while guest mode is active. The workspace sidebar follows the Figma navigation structure with Smart Views and Collections below the account shortcuts.
+- Responsive workspace and authentication layouts.
+- Mobile navigation drawer.
+- Shared design tokens for colors, spacing, typography, radii, and shadows.
+- Reusable UI components and consistent interaction patterns.
 
-## 🔄 Authentication Flow
+## 🔐 Authentication Experience
 
-The screens are connected in the following order:
+Five routes use the shared `AuthScreen` component:
 
-1. Login ↔ Register
-2. Login → Forget Password
-3. Forget Password → OTP Verification
-4. OTP Verification → Reset Password
-5. Reset Password → Login
-
-The recovery steps demonstrate navigation only. No email, OTP, or password change is performed.
-
-## 🧭 Application Routes
-
-| Route | Description |
+| Screen | What it demonstrates |
 | --- | --- |
-| **/** | Redirects to Register |
-| **/login** | Login screen |
-| **/register** | Account registration screen |
-| **/forgot-password** | Password recovery screen |
-| **/verify-otp** | Six-digit OTP interface |
-| **/reset-password** | New password screen |
-| **/app** | Retained LinkVault workspace |
-| **/logout** | Returns to Login |
-| **Unknown routes** | Not Found page |
+| **Register** | Name, email, password, confirmation, terms acceptance, and guest entry |
+| **Login** | Email, password, remember-me, and social sign-in preview buttons |
+| **Forgot Password** | Email entry and navigation to verification |
+| **OTP Verification** | Six-digit input, auto-focus, paste support, and resend countdown |
+| **Reset Password** | New password fields and return to the login screen |
 
-## 📝 Formik Integration
+### Demo behavior
 
-Formik is integrated into **all five authentication forms**, including the OTP form.
+- The default route opens the Register screen.
+- **Continue as a guest** opens the bookmark workspace without creating an account.
+- While guest mode is active, **Log in** and **Sign up** shortcuts appear in the workspace sidebar.
+- Guest mode exists in memory only. Refreshing the page ends the guest session; opening `/app` without an active guest session redirects to `/register`.
+- The OTP preview accepts **`123456`**.
+- Login, registration, social sign-in, and password recovery are demonstrations only. They do not create accounts, send email, authenticate users, or change real passwords.
 
-| Screen | Formik state |
+## 🧭 Routes
+
+| Path | Description |
 | --- | --- |
-| **Login** | Email, password, remember-me |
-| **Register** | Full name, email, password, confirm password |
-| **Forget Password** | Email |
-| **OTP Verification** | Six OTP digits stored as an array |
-| **Reset Password** | New password, confirm password |
+| `/` | Redirects to Register |
+| `/register` | Create-account preview |
+| `/login` | Sign-in preview |
+| `/forgot-password` | Password recovery |
+| `/verify-otp` | Six-digit OTP preview |
+| `/reset-password` | New-password preview |
+| `/app` | Bookmark workspace, available during an active guest session |
+| `/logout` | Redirects to Register |
+| Any unknown path | Not Found page |
 
-The forms use **initialValues**, Formik change handlers, and **onSubmit**. Login and Register show UI-preview notices; recovery navigation carries the email through OTP and reset. The OTP screen accepts the demo code **123456** and supports pasting the complete code.
-
-> **Validation note:** No Yup validation schema is used by the authentication forms in this stage. Form validation rules are intentionally postponed.
+Direct route visits and browser refreshes are supported by the Vercel SPA rewrite configuration.
 
 ## 🧰 Tech Stack
 
@@ -122,159 +121,146 @@ The forms use **initialValues**, Formik change handlers, and **onSubmit**. Login
 | **UI** | React 19 |
 | **Language** | JavaScript (ES Modules) |
 | **Build Tool** | Vite 8 |
-| **Styling** | Tailwind CSS 4, custom CSS, centralized design tokens |
+| **Styling** | Tailwind CSS 4, component CSS, design tokens |
 | **Routing** | React Router 7 |
-| **Form State** | Formik 2 |
-| **Client State** | Zustand 5 |
+| **Forms** | Formik |
+| **Validation** | Yup for bookmark forms |
+| **State Management** | Zustand with persistence |
 | **HTTP Client** | Axios |
-| **Icons** | React Icons |
-| **Code Quality** | Oxlint |
+| **Metadata Preview** | Microlink API |
+| **Icons** | React Icons and local Figma SVG assets |
+| **Linting** | Oxlint |
 | **Testing** | Node.js built-in test runner |
+| **Deployment** | Vercel |
 
 ## 🗂️ Project Structure
 
-The codebase is organized by responsibility, keeping authentication UI separate from the existing workspace features.
+The codebase is organized by feature and responsibility:
 
-    Link-Vault2/
-    ├── public/
-    │   └── assets/
-    ├── src/
-    │   ├── app/
-    │   │   ├── router.jsx
-    │   │   └── routes.js
-    │   ├── components/
-    │   │   └── auth/
-    │   │       └── AuthScreen.jsx
-    │   ├── features/
-    │   │   ├── links/
-    │   │   │   ├── components/
-    │   │   │   ├── constants/
-    │   │   │   ├── services/
-    │   │   │   ├── store/
-    │   │   │   ├── utils/
-    │   │   │   └── validation/
-    │   │   └── settings/
-    │   │       ├── components/
-    │   │       └── store/
-    │   ├── lib/
-    │   │   ├── axios.js
-    │   │   └── text.js
-    │   ├── pages/
-    │   │   ├── auth/
-    │   │   │   ├── LoginPage.jsx
-    │   │   │   ├── RegisterPage.jsx
-    │   │   │   ├── ForgetPasswordPage.jsx
-    │   │   │   ├── OTPVerificationPage.jsx
-    │   │   │   ├── ResetPasswordPage.jsx
-    │   │   │   └── AuthPages.css
-    │   │   ├── HomePage.jsx
-    │   │   └── NotFoundPage.jsx
-    │   ├── styles/
-    │   │   └── design-tokens.css
-    │   ├── App.jsx
-    │   ├── index.css
-    │   └── main.jsx
-    ├── tests/
-    ├── docs/
-    ├── scripts/
-    ├── index.html
-    ├── package.json
-    ├── vite.config.js
-    ├── vercel.json
-    └── README.md
+```text
+Link-Vault2/
+├── public/
+│   └── assets/figma/          # Local icons and sample preview images
+├── src/
+│   ├── app/
+│   │   ├── router.jsx         # Application routes and guest guard
+│   │   └── routes.js          # Central route definitions
+│   ├── components/
+│   │   ├── auth/
+│   │   │   └── AuthScreen.jsx # Shared authentication screen
+│   │   └── FigmaIcon.jsx      # Local SVG icon with fallback
+│   ├── features/
+│   │   ├── links/
+│   │   │   ├── components/    # Bookmark cards and modals
+│   │   │   ├── constants/     # Collection colors
+│   │   │   ├── services/      # Link and image verification
+│   │   │   ├── store/         # Bookmark and collection state
+│   │   │   ├── utils/         # Search, filtering, and sorting
+│   │   │   └── validation/    # Bookmark form schemas
+│   │   └── settings/
+│   │       ├── components/    # Workspace settings and manager
+│   │       └── store/         # Theme and layout preferences
+│   ├── lib/                   # Axios client, guest session, text helper
+│   ├── pages/
+│   │   ├── auth/              # Five authentication route modules and CSS
+│   │   ├── HomePage.jsx       # Main bookmark workspace
+│   │   └── NotFoundPage.jsx
+│   ├── styles/
+│   │   └── design-tokens.css
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── tests/                     # Route, session, text, link, and validation tests
+├── docs/                      # Architecture notes and implementation plans
+├── scripts/                   # Figma asset download helper
+├── index.html
+├── package.json
+├── vite.config.js
+├── vercel.json
+└── README.md
+```
 
-## 🌐 Direct Route Access
+## 💾 Data Storage and Integrations
 
-The project uses React Router for client-side navigation. The included **vercel.json** rewrite serves the SPA entry point for direct visits and page refreshes on nested routes such as **/register**, **/forgot-password**, **/verify-otp**, **/reset-password**, and **/app**.
+- **Bookmarks and collections** are persisted in the browser's `localStorage` through Zustand.
+- **Theme and layout preferences** are also persisted locally.
+- **Guest access** is temporary and is not persisted. A refresh ends the guest session.
+- **Microlink** is used from the browser to retrieve public page metadata and verify that a bookmark URL can be reached.
+- Cover image URLs are checked by attempting to load the image in the browser.
+- There is currently no backend database, account storage, or real authentication provider.
 
-## 🎨 Design System
-
-The shared design system is defined in **src/styles/design-tokens.css**.
-
-Authentication styles follow the centered Figma screens and consume the centralized tokens for:
-
-- Colors and semantic interface values.
-- Spacing and sizing.
-- Border radii and shadows.
-- Typography, font weights, and line heights.
-- Responsive breakpoints.
-
-This keeps the five screens visually consistent and makes future design changes easier to maintain.
-
-## 🛡️ Scope & Limitations
-
-This stage is limited to **UI, layout, routing, and form state setup**.
-
-| Included | Not included yet |
-| --- | --- |
-| Responsive Figma-centered authentication screens | Real authentication |
-| Five independent auth routes and a shared centered AuthScreen | Backend or API integration |
-| Reusable centered authentication screen | Account creation or login requests |
-| Formik state across all five forms | Yup validation schemas for Auth |
-| UI-only submission notices and demo OTP flow | Real email or OTP delivery |
-| UI-only password recovery navigation | Actual password reset |
-
-The existing Yup package remains in the project for the inherited LinkVault workspace validation functionality. It is not connected to the new authentication forms.
+Because bookmark data is stored locally, it belongs to the current browser on the current device. Clearing that browser's site data removes the locally stored workspace.
 
 ## 💻 Getting Started
 
 ### Prerequisites
 
-- Node.js and npm.
-- Git.
+- Node.js 22
+- npm
+- Git
 
 ### 1. Clone the repository
 
-    git clone https://github.com/modewika1-star/Link-Vault2.git
-    cd Link-Vault2
+```bash
+git clone https://github.com/modewika1-star/Link-Vault2.git
+cd Link-Vault2
+```
 
 ### 2. Install dependencies
 
-    npm ci
+```bash
+npm ci
+```
 
 ### 3. Start the development server
 
-    npm run dev
+```bash
+npm run dev
+```
 
 Vite will print the local development URL in your terminal.
 
-### 4. Create a production build
+### 4. Build and preview for production
 
-    npm run build
-
-### 5. Preview the production build
-
-    npm run preview
+```bash
+npm run build
+npm run preview
+```
 
 ## 📜 Available Scripts
 
 | Command | Description |
 | --- | --- |
-| **npm run dev** | Start the Vite development server |
-| **npm run build** | Create the production build |
-| **npm run preview** | Preview the production build locally |
-| **npm run lint** | Run Oxlint |
-| **npm test** | Run the test suite with Node.js |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create the production build |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run Oxlint |
+| `npm test` | Run the Node.js test suite |
 
 ## 🧪 Quality Checks
 
-Run the following commands before pushing changes:
+Run these checks before submitting changes:
 
-    npm run lint
-    npm test
-    npm run build
+```bash
+npm run lint
+npm test
+npm run build
+```
 
-These commands check the code with Oxlint, run the existing Node.js tests, and generate the production bundle.
+The repository also includes a GitHub Actions workflow that runs the same test, lint, and build checks on pushes and pull requests targeting `main`.
 
-## 🧱 Existing LinkVault Workspace
+## 🛡️ Project Scope
 
-LinkVault 2 keeps the original Week 1 project foundation alongside the new authentication UI.
+LinkVault 2 currently focuses on the frontend experience.
 
-- The root route opens the Register screen.
-- Route paths are centralized in **src/app/routes.js** to keep navigation destinations consistent.
-- The existing workspace is also directly available at **/app**.
-- Link and collection feature folders, settings modules, shared utilities, assets, and tests remain in the repository.
-- Five route modules under **src/pages/auth/** reuse the centered composition in **src/components/auth/AuthScreen.jsx**.
+| Available now | Not connected yet |
+| --- | --- |
+| Bookmark and collection management | Cloud sync across devices |
+| Browser-local persistence | Backend database |
+| Microlink page preview and URL checks | First-party metadata service |
+| Five authentication screens | Real registration and login |
+| Demo OTP and password-reset navigation | Email delivery and real password reset |
+| Light and dark themes | User accounts and server-side preferences |
 
 ---
 
@@ -284,68 +270,67 @@ LinkVault 2 keeps the original Week 1 project foundation alongside the new authe
 
 ### 🔐 ما هو LinkVault 2؟
 
-LinkVault 2 هو امتداد مستقل لمشروع LinkVault الأصلي، والمرحلة الحالية تركّز على بناء واجهات المصادقة وتجربة التنقل بينها.
+**LinkVault 2** هو تطبيق لإدارة الروابط المحفوظة، يجمع بين مساحة عمل لتنظيم الـ Bookmarks وخمس واجهات مترابطة لتسجيل الدخول وإنشاء الحساب واستعادة كلمة المرور.
 
-يحتوي المشروع على خمس صفحات Auth مطابقة لتكوين Figma المركزي: تسجيل الدخول، إنشاء حساب، نسيت كلمة المرور، التحقق من رمز OTP، وإعادة تعيين كلمة المرور. تظهر صفحة إنشاء الحساب أولًا، بينما تظل مساحة العمل متاحة مباشرة عبر المسار /app. تستخدم الصفحات مكوّن AuthScreen مشتركًا وFormik لإدارة حالة النماذج.
+### ⭐ المميزات
 
-### ⭐ المميزات الرئيسية
+- **إدارة الروابط:** إضافة وتعديل وحذف الروابط مع العنوان والوصف والصورة والملاحظات.
+- **معاينة تلقائية:** جلب بيانات الصفحة المتاحة من الرابط باستخدام Microlink.
+- **البحث والترتيب:** البحث داخل العناوين والروابط والأوصاف والملاحظات، والترتيب حسب التاريخ أو الاسم.
+- **المفضلة:** تمييز الروابط المهمة والوصول إليها بسرعة.
+- **المجموعات:** إنشاء المجموعات وتلوينها وإعادة تسمية المجموعات وتنظيم الروابط بداخلها.
+- **طرق العرض:** عرض Grid أو List.
+- **الإعدادات:** الوضع الفاتح والداكن وإدارة الروابط والمجموعات.
+- **تصميم متجاوب:** واجهة مناسبة لأحجام الشاشات المختلفة.
 
-- **خمس صفحات Auth:** واجهات متجاوبة وموحّدة لتسجيل الدخول وإنشاء الحساب واستعادة كلمة المرور والتحقق من OTP وإعادة التعيين.
-- **واجهة مركزية مشتركة:** صفحات المصادقة تتبع تكوين Figma ذي النموذج المركزي والبطاقة الداكنة، مع مقاسات متجاوبة.
-- **Formik في الصفحات الخمس:** إدارة initialValues وتغييرات الحقول وonSubmit، بما في ذلك خانات OTP الست.
-- **الدخول كضيف:** بعد اختيار المتابعة كضيف، يظهر زرا تسجيل الدخول وإنشاء الحساب أسفل شعار LinkVault في الشريط الجانبي.
-- **مكونات قابلة لإعادة الاستخدام:** حقول الإدخال والأزرار وعناصر عرض الصفحات.
-- **Design Tokens:** الألوان والمسافات والخطوط والـ Border Radius من ملف مركزي.
-- **تنقل مترابط:** روابط الانتقال بين صفحات تسجيل الدخول والتسجيل واستعادة كلمة المرور.
+### 🔑 صفحات المصادقة
 
-### 🧭 مسارات التطبيق
+يحتوي المشروع على خمس صفحات: إنشاء حساب، تسجيل الدخول، نسيت كلمة المرور، التحقق من OTP، وإعادة تعيين كلمة المرور. تستخدم جميعها مكوّنًا مشتركًا اسمه `AuthScreen`.
+
+**تنبيه:** المصادقة تجريبية حاليًا. لا يتم إنشاء حساب حقيقي أو إرسال بريد إلكتروني أو تغيير كلمة مرور فعلية. رمز OTP التجريبي هو `123456`.
+
+### 🚪 الدخول كضيف
+
+يمكن فتح مساحة العمل من زر **Continue as a guest** في صفحة التسجيل. وضع الضيف مؤقت ويُحفظ في ذاكرة التطبيق فقط، لذلك يؤدي تحديث الصفحة إلى إنهائه وإعادة التوجيه إلى صفحة إنشاء الحساب.
+
+### 🧭 المسارات
 
 | المسار | الوظيفة |
 | --- | --- |
-| **/** | تحويل تلقائي إلى Register |
-| **/login** | تسجيل الدخول |
-| **/register** | إنشاء حساب |
-| **/forgot-password** | استعادة كلمة المرور |
-| **/verify-otp** | التحقق من رمز OTP |
-| **/reset-password** | تعيين كلمة مرور جديدة |
-| **/app** | مساحة عمل LinkVault الأصلية |
+| `/` | التحويل إلى صفحة إنشاء الحساب |
+| `/register` | إنشاء حساب تجريبي |
+| `/login` | تسجيل الدخول التجريبي |
+| `/forgot-password` | استعادة كلمة المرور |
+| `/verify-otp` | إدخال رمز OTP |
+| `/reset-password` | تعيين كلمة مرور تجريبية |
+| `/app` | مساحة إدارة الروابط أثناء جلسة الضيف |
 
-يمكن فتح مساحة العمل مباشرة من المسار **/app**.
+### 🧰 التقنيات
 
-### 📝 إدارة النماذج باستخدام Formik
+React 19، JavaScript، Vite 8، Tailwind CSS 4، React Router 7، Formik، Yup، Zustand، Axios، React Icons، وOxlint.
 
-تم دمج Formik في النماذج الخمسة. تسجيل الدخول والتسجيل يعرضان رسالة معاينة فقط، بينما ينتقل تدفق الاستعادة بين البريد وOTP وإعادة التعيين مع الاحتفاظ بعنوان البريد.
+### ⚡ تشغيل المشروع
 
-**لا توجد API calls أو عمليات مصادقة حقيقية أو Yup validation schemas لصفحات Auth في هذه المرحلة.**
+```bash
+git clone https://github.com/modewika1-star/Link-Vault2.git
+cd Link-Vault2
+npm ci
+npm run dev
+```
 
-### 🧰 التقنيات المستخدمة
+### 🧪 فحص المشروع
 
-React 19، JavaScript، Vite 8، Tailwind CSS 4، React Router 7، Formik 2، Zustand 5، Axios، React Icons، وOxlint.
+```bash
+npm run lint
+npm test
+npm run build
+```
 
-### ⚡ تشغيل المشروع محليًا
+### 🔗 الروابط
 
-1. استنسخ المستودع:
-
-       git clone https://github.com/modewika1-star/Link-Vault2.git
-       cd Link-Vault2
-
-2. ثبّت الحزم:
-
-       npm ci
-
-3. شغّل المشروع:
-
-       npm run dev
-
-4. افحص الكود والاختبارات وأنشئ نسخة الإنتاج:
-
-       npm run lint
-       npm test
-       npm run build
-
-### 🔗 رابط المستودع
-
-[GitHub: modewika1-star/Link-Vault2](https://github.com/modewika1-star/Link-Vault2)
+- [الموقع المباشر](https://link-vault2.vercel.app)
+- [مستودع GitHub](https://github.com/modewika1-star/Link-Vault2)
+- [تصميم Figma](https://www.figma.com/design/Nl0OCSdZe9dYCwyhg5bVUP/Link-Vault--Copy-?m=auto&fuid=1609184293324381365)
 
 </div>
 
@@ -354,7 +339,7 @@ React 19، JavaScript، Vite 8، Tailwind CSS 4، React Router 7، Formik 2، Zu
 <table width="100%">
   <tr>
     <td align="left">Created by <a href="https://7ijazi.vercel.app/"><strong>7ijazi</strong></a></td>
-    <td align="center">LinkVault 2 · Authentication UI</td>
+    <td align="center">LinkVault 2 · Bookmark Workspace</td>
     <td align="right">Made in 2026</td>
   </tr>
 </table>
