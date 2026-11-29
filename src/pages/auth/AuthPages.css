@@ -209,6 +209,26 @@
 .auth-submit-button:active:not(:disabled) {
   transform:translateY(var(--lv-unit-1px))
 }
+.auth-guest-button {
+  min-height:var(--lv-unit-44px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:var(--lv-unit-1px) solid var(--lv-color-34445e);
+  border-radius:var(--lv-unit-11px);
+  padding:0 var(--lv-unit-16px);
+  background:var(--lv-color-1a263c);
+  color:var(--lv-color-d3ddec);
+  font:inherit;
+  font-size:var(--lv-unit-13px);
+  font-weight:550;
+  transition:background var(--lv-unit-130ms) ease,border-color var(--lv-unit-130ms) ease,color var(--lv-unit-130ms) ease
+}
+.auth-guest-button:hover {
+  border-color:var(--lv-color-536783);
+  background:var(--lv-color-202f49);
+  color:var(--lv-color-f3f6fc)
+}
 .auth-submit-button:disabled {
   opacity:.65;
   cursor:wait
