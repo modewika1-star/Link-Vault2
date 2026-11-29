@@ -10,17 +10,17 @@ export default function OTPVerificationPage() {
   const refs = useRef([])
   const email = location.state?.email || ''
   const formik = useFormik({
-    initialValues: { otp: '' },
+    initialValues: { otp: ['', '', '', '', '', ''] },
     onSubmit: values => {
       console.log('[LinkVault Auth UI] OTP form:', values)
       navigate('/reset-password', { state: { email } })
     },
   })
   const updateDigit = (index, raw) => {
-    const digit = raw.replace(/\\D/g, '').slice(-1)
-    const next = formik.values.otp.split('')
+    const digit = raw.replace(/\D/g, '').slice(-1)
+    const next = [...formik.values.otp]
     next[index] = digit
-    formik.setFieldValue('otp', next.join('').slice(0, 6))
+    formik.setFieldValue('otp', next)
     if (digit && index < 5) refs.current[index + 1]?.focus()
   }
   return (
@@ -31,7 +31,28 @@ export default function OTPVerificationPage() {
           <span className="auth-field-label">6-digit verification code</span>
           <div className="auth-otp-row" dir="ltr">
             {Array.from({ length: 6 }, (_, index) => (
-              <input key={index} ref={node => { refs.current[index] = node }} type="text" inputMode="numeric" autoComplete={index === 0 ? 'one-time-code' : 'off'} maxLength={1} value={formik.values.otp[index] || ''} onChange={event => updateDigit(index, event.target.value)} onKeyDown={event => { if (event.key === 'Backspace' && !formik.values.otp[index] && index > 0) refs.current[index - 1]?.focus() }} aria-label={`Verification digit ${index + 1}`} />
+              <input
+                key={index}
+                ref={node => { refs.current[index] = node }}
+                type="text"
+                inputMode="numeric"
+                autoComplete={index === 0 ? 'one-time-code' : 'off'}
+                maxLength={1}
+                value={formik.values.otp[index]}
+                onChange={event => updateDigit(index, event.target.value)}
+                onKeyDown={event => {
+                  if (event.key === 'Backspace' && !formik.values.otp[index] && index > 0) refs.current[index - 1]?.focus()
+                }}
+                onPaste={event => {
+                  const pasted = event.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6)
+                  if (pasted) {
+                    event.preventDefault()
+                    formik.setFieldValue('otp', Array.from({ length: 6 }, (_, digitIndex) => pasted[digitIndex] || ''))
+                    refs.current[Math.min(pasted.length, 5)]?.focus()
+                  }
+                }}
+                aria-label={`Verification digit ${index + 1}`}
+              />
             ))}
           </div>
         </label>
