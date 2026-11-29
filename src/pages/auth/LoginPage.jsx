@@ -17,7 +17,7 @@ export default function LoginPage() {
         <AuthField formik={formik} name="password" label="Password" type="password" placeholder="Enter your password" autoComplete="current-password" icon={FiLock} />
         <div className="auth-inline-row">
           <label className="auth-check-row"><input type="checkbox" name="rememberMe" checked={formik.values.rememberMe} onChange={formik.handleChange} />Remember me</label>
-          <Link to={ROUTES.FORGOT_PASSWORD}>Forgot password?</Link>
+          <Link to={ROUTES.FORGOT_PASSWORD} state={{ email: formik.values.email }}>Forgot password?</Link>
         </div>
         <AuthButton icon={FiLogIn}>Sign in to LinkVault</AuthButton>
       </form>
