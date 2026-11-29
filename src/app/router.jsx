@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { LANDING_ROUTE, ROUTES } from './routes.js'
 import AuthLayout from '../layouts/AuthLayout.jsx'
 import HomePage from '../pages/HomePage.jsx'
 import LoginPage from '../pages/auth/LoginPage.jsx'
@@ -13,15 +14,15 @@ export default function AppRouter() {
     <BrowserRouter>
       <Routes>
         <Route element={<AuthLayout />}>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-          <Route path="/forgot-password" element={<ForgetPasswordPage />} />
-          <Route path="/verify-otp" element={<OTPVerificationPage />} />
-          <Route path="/reset-password" element={<ResetPasswordPage />} />
+          <Route path={ROUTES.LOGIN} element={<LoginPage />} />
+          <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
+          <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgetPasswordPage />} />
+          <Route path={ROUTES.VERIFY_OTP} element={<OTPVerificationPage />} />
+          <Route path={ROUTES.RESET_PASSWORD} element={<ResetPasswordPage />} />
         </Route>
-        <Route path="/" element={<Navigate to="/register" replace />} />
-        <Route path="/app" element={<HomePage />} />
-        <Route path="/logout" element={<Navigate to="/login" replace />} />
+        <Route path={ROUTES.HOME} element={<Navigate to={LANDING_ROUTE} replace />} />
+        <Route path={ROUTES.APP} element={<HomePage />} />
+        <Route path={ROUTES.LOGOUT} element={<Navigate to={LANDING_ROUTE} replace />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
