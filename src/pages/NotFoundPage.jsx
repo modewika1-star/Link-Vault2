@@ -1,4 +1,5 @@
 ﻿import { Link } from 'react-router-dom'
+import { ROUTES } from '../app/routes.js'
 
 export default function NotFoundPage() {
   return (
@@ -10,7 +11,7 @@ export default function NotFoundPage() {
           The page you are looking for does not exist.
         </p>
         <Link
-          to="/"
+          to={ROUTES.HOME}
           className="mt-6 inline-flex rounded-control bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-hover"
         >
           Back to home
