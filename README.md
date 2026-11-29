@@ -68,7 +68,7 @@ This stage is intentionally frontend-only. It focuses on interface structure, re
 
 ### 🗂️ Original Project Foundation
 
-The existing LinkVault workspace foundation remains part of this repository. The Register screen is the default entry point. Visitors can also choose **Continue without creating an account** to open the retained workspace at **/app**.
+The existing LinkVault workspace foundation remains part of this repository. The Register screen is the default entry point. Visitors can also choose **Continue as a guest** to open the retained workspace at **/app**.
 
 ## 🔄 Authentication Flow
 
@@ -93,7 +93,7 @@ The recovery steps demonstrate navigation only. No email, OTP, or password chang
 | **/verify-otp** | Six-digit OTP interface |
 | **/reset-password** | New password screen |
 | **/app** | Retained LinkVault workspace |
-| **/logout** | Returns to Login |
+| **/logout** | Returns to the Register landing screen |
 | **Unknown routes** | Not Found page |
 
 ## 📝 Formik Integration
@@ -137,7 +137,8 @@ The codebase is organized by responsibility, keeping authentication UI separate 
     │   └── assets/
     ├── src/
     │   ├── app/
-    │   │   └── router.jsx
+    │   │   ├── router.jsx
+    │   │   └── routes.js
     │   ├── components/
     │   │   └── auth/
     │   │       └── AuthComponents.jsx
@@ -264,7 +265,8 @@ These commands check the code with Oxlint, run the existing Node.js tests, and g
 LinkVault 2 keeps the original Week 1 project foundation alongside the new authentication UI.
 
 - The root route opens the Register screen.
-- The Register page includes a **Continue without creating an account** link to **/app**.
+- Route paths are centralized in **src/app/routes.js** to keep navigation destinations consistent.
+- The Register page includes a **Continue as a guest** link to **/app**.
 - The existing workspace is also directly available at **/app**.
 - Link and collection feature folders, settings modules, shared utilities, assets, and tests remain in the repository.
 - Authentication screens are isolated under **src/pages/auth/** and share the layout in **src/layouts/AuthLayout.jsx**.
