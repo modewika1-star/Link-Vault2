@@ -7,7 +7,6 @@ import ForgetPasswordPage from '../pages/auth/ForgetPasswordPage.jsx'
 import ResetPasswordPage from '../pages/auth/ResetPasswordPage.jsx'
 import OTPVerificationPage from '../pages/auth/OTPVerificationPage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
-import LogoutPage from '../pages/LogoutPage.jsx'
 
 export default function AppRouter() {
   return (
@@ -22,7 +21,7 @@ export default function AppRouter() {
         </Route>
         <Route path="/" element={<Navigate to="/login" replace />} />
         <Route path="/app" element={<HomePage />} />
-        <Route path="/logout" element={<LogoutPage />} />
+        <Route path="/logout" element={<Navigate to="/login" replace />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>

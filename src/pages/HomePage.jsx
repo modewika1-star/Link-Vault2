@@ -10,7 +10,6 @@ import {
   FiHeart,
   FiList,
   FiLogIn,
-  FiLogOut,
   FiMenu,
   FiMoon,
   FiPlus,
@@ -27,7 +26,6 @@ import LinkCard from '../features/links/components/LinkCard.jsx'
 import LinkModal from '../features/links/components/LinkModal.jsx'
 import CollectionModal from '../features/links/components/CollectionModal.jsx'
 import useLinksStore from '../features/links/store/useLinksStore.js'
-import useDemoAuthStore from '../features/auth/store/useDemoAuthStore.js'
 import usePreferencesStore from '../features/settings/store/usePreferencesStore.js'
 import SettingsModal from '../features/settings/components/SettingsModal.jsx'
 import FigmaIcon from '../components/FigmaIcon.jsx'
@@ -45,7 +43,6 @@ const sortOptions = [
 export default function HomePage() {
   const navigate = useNavigate()
   const t = formatText
-  const user = useDemoAuthStore((state) => state.user)
   const theme = usePreferencesStore((state) => state.theme)
   const toggleTheme = usePreferencesStore((state) => state.toggleTheme)
   const viewMode = usePreferencesStore((state) => state.viewMode)
@@ -220,26 +217,18 @@ export default function HomePage() {
         </div>
 
         <section className="sidebar-account" aria-label={t('Account')}>
-          <div className="sidebar-account-avatar">
-            {user ? user.fullName.slice(0, 1).toUpperCase() : <FiUser />}
-          </div>
+          <div className="sidebar-account-avatar"><FiUser /></div>
           <div className="sidebar-account-copy">
-            <strong>{user ? user.fullName : t('Guest workspace')}</strong>
-            <span>{user ? user.email : t('Browsing without an account')}</span>
-            {user ? (
-              <button className="account-action signout-action" type="button" onClick={() => navigate('/logout')}>
-                <FiLogOut /> {t('Sign out')}
+            <strong>{t('Guest workspace')}</strong>
+            <span>{t('Browsing without an account')}</span>
+            <div className="account-action-row">
+              <button className="account-action primary-account-action" type="button" onClick={() => navigate('/login')}>
+                <FiLogIn /> {t('Sign in')}
               </button>
-            ) : (
-              <div className="account-action-row">
-                <button className="account-action primary-account-action" type="button" onClick={() => navigate('/login')}>
-                  <FiLogIn /> {t('Sign in')}
-                </button>
-                <button className="account-action" type="button" onClick={() => navigate('/register')}>
-                  <FiUserPlus /> {t('Create account')}
-                </button>
-              </div>
-            )}
+              <button className="account-action" type="button" onClick={() => navigate('/register')}>
+                <FiUserPlus /> {t('Create account')}
+              </button>
+            </div>
           </div>
         </section>
 
