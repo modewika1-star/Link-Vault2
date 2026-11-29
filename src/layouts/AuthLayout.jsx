@@ -1,5 +1,6 @@
 import { FiBookmark, FiCheckCircle, FiShield, FiZap } from 'react-icons/fi'
 import { Link, Outlet } from 'react-router-dom'
+import { ROUTES } from '../app/routes.js'
 import '../pages/auth/AuthPages.css'
 
 const highlights = [
@@ -12,7 +13,7 @@ export default function AuthLayout() {
   return (
     <main className="auth-shell">
       <aside className="auth-aside">
-        <Link className="auth-brand" to="/login" aria-label="LinkVault home">
+        <Link className="auth-brand" to={ROUTES.HOME} aria-label="LinkVault home">
           <span className="auth-brand-mark"><FiBookmark /></span>
           <span>Link<span>Vault</span></span>
         </Link>
