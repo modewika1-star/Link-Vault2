@@ -3,6 +3,7 @@ import { useFormik } from 'formik'
 import { FiArrowLeft, FiArrowRight, FiMail, FiShield } from 'react-icons/fi'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AuthButton, AuthPageFrame } from '../../components/auth/AuthComponents.jsx'
+import { ROUTES } from '../../app/routes.js'
 
 export default function OTPVerificationPage() {
   const location = useLocation()
@@ -13,7 +14,7 @@ export default function OTPVerificationPage() {
     initialValues: { otp: ['', '', '', '', '', ''] },
     onSubmit: values => {
       console.log('[LinkVault Auth UI] OTP form:', values)
-      navigate('/reset-password', { state: { email } })
+      navigate(ROUTES.RESET_PASSWORD, { state: { email } })
     },
   })
   const updateDigit = (index, raw) => {
@@ -24,7 +25,7 @@ export default function OTPVerificationPage() {
     if (digit && index < 5) refs.current[index + 1]?.focus()
   }
   return (
-    <AuthPageFrame eyebrow="ONE MORE STEP" title="Verify your email" description="Enter the six-digit code to continue. This screen is a visual flow only, so no code is actually sent." footer={<Link to="/forgot-password"><FiArrowLeft /> Change email address</Link>}>
+    <AuthPageFrame eyebrow="ONE MORE STEP" title="Verify your email" description="Enter the six-digit code to continue. This screen is a visual flow only, so no code is actually sent." footer={<Link to={ROUTES.FORGOT_PASSWORD} state={{ email }}><FiArrowLeft /> Change email address</Link>}>
       <form className="auth-form" onSubmit={formik.handleSubmit}>
         <div className="auth-email-chip"><FiMail /><span>{email || 'you@example.com'}</span></div>
         <label className="auth-field">
