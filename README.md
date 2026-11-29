@@ -54,7 +54,7 @@ This stage is intentionally frontend-only. It focuses on interface structure, re
 
 The authentication experience follows the centered, single-column screens in the Link Vault Figma file. Each page uses the same 448px desktop composition, dark form card, field treatment, and responsive width.
 
-- **Register:** Full name, email, password, confirmation, terms acceptance, and Google/GitHub preview buttons.
+- **Register:** Full name, email, password, confirmation, terms acceptance, Google/GitHub preview buttons, and a **Continue as a guest** link to the workspace.
 - **Login:** Email, password, remember-me, password recovery, and social sign-in preview buttons.
 - **Forget Password:** Registered email input with navigation to the OTP screen.
 - **OTP Verification:** Six individual code inputs with auto-focus, backspace, paste support, and a resend countdown.
@@ -71,7 +71,7 @@ A shared `AuthScreen` component supplies the visual structure and form state. Th
 
 ## 🗂️ Workspace Entry
 
-The Register page is the default route. The retained bookmark workspace remains available at `/app`; its sidebar follows the Figma navigation structure with Smart Views and Collections directly below the brand row.
+The Register page is the default route. A **Continue as a guest** action opens the retained bookmark workspace at `/app` without creating an account. The workspace sidebar follows the Figma navigation structure with Smart Views and Collections directly below the brand row.
 
 ## 🔄 Authentication Flow
 
