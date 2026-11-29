@@ -1,46 +1,45 @@
 # Link-Vault2
 
-A dedicated authentication UI implementation built on the Link-Vault Week 1 foundation.
+A separate LinkVault project copy focused on the complete Authentication UI flow, built on the original Week 1 foundation.
 
-## Scope
-
-This stage contains the five responsive authentication screens:
+## Authentication screens
 - Login
 - Register
 - Forgot Password
 - OTP Verification
 - Reset Password
 
-The forms use Formik for form state only. Submissions log their values to the browser console. There is no API integration, real authentication, OTP delivery, or Yup validation.
+All five pages share a reusable `AuthLayout` and reusable form components. React Router handles navigation, and Formik manages form state across every form.
+
+## Scope of this stage
+- UI and routing only
+- No API integration or backend connection
+- No real sign-in, registration, OTP delivery, or password changes
+- No Yup validation schemas
+- Form submissions log their values to the browser console
+- OTP and recovery navigation are UI flow previews only
 
 ## Stack
-
-- React 19 + Vite 8
-- JavaScript (ES Modules)
-- Tailwind CSS 4
-- React Router
-- Formik
-- React Icons
-- Oxlint
+React 19, Vite 8, JavaScript, Tailwind CSS 4, React Router, Formik, React Icons, Zustand, and Oxlint.
 
 ## Getting started
-
 ```bash
 npm ci
 npm run dev
 ```
 
 ## Quality checks
-
 ```bash
 npm run lint
 npm run build
 npm test
 ```
 
-## Design system
+## Design tokens
+All authentication colors, spacing, border radii, and font sizing use the shared tokens in `src/styles/design-tokens.css`.
 
-All interface styling must use the centralized tokens in `src/styles/design-tokens.css`.
+## Existing project foundation
+The original LinkVault workspace pages, link and collection features, settings, shared utilities, assets, and tests are retained as the Week 1 foundation. The root route opens Login first; the existing workspace remains available at `/app`.
 
 ---
 
